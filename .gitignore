@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+
+# Variables de entorno
+.env
+.env.local
+
+# Construcción y producción
+dist/
+build/
+out/
+.next/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# IDE y editores
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <title>Carrito</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Tu Carrito</h1>
+
+    {{#if cart.products.length}}
+      <ul>
+        {{#each cart.products}}
+          <li>
+            <strong>{{this.product.title}}</strong> - ${{this.product.price}} 
+            (Cantidad: {{this.quantity}})
+            <button onclick="eliminarProducto('{{../cart._id}}', '{{this.product._id}}')">
+              Eliminar
+            </button>
+          </li>
+        {{/each}}
+      </ul>
+      <button onclick="vaciarCarrito('{{cart._id}}')">Vaciar carrito</button>
+    {{else}}
+      <p>El carrito está vacío</p>
+    {{/if}}
+
+    <a href="/products">← Seguir comprando</a>
+  </div>
+
+  <script>
+    async function eliminarProducto(cid, pid) {
+      const res = await fetch(`/api/carts/${cid}/products/${pid}`, {
+        method: "DELETE"
+      });
+      if (res.ok) window.location.reload();
+      else alert("Error al eliminar el producto");
+    }
+
+    async function vaciarCarrito(cid) {
+      const res = await fetch(`/api/carts/${cid}`, {
+        method: "DELETE"
+      });
+      if (res.ok) window.location.reload();
+      else alert("Error al vaciar el carrito");
+    }
+  </script>
+</body>
+</html>
